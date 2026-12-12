@@ -1,0 +1,31 @@
+# Historial de cambios (RABBIT_EA, antes HedgingGrid EA)
+
+## 5.13 (última)
+- Filtros de tendencia, configurables desde el probador:
+  - `InpT_ADX`: ADX(14) en M15 mínimo, con +DI/−DI a favor del SP1.
+  - `InpT_HTF`: precio y EMA 50 de H1 apuntando en la dirección del SP1.
+  - `InpT_FiltroSP2`: solo opera si el SP2 va en la misma dirección.
+  - `InpT_FiltroLateral`: no opera si el tramo anterior del SP1 fue lateral (pocas velas, poco avance o poca eficiencia).
+
+## 5.12
+- Entrada `InpT_Mezcla`: el tipo 1 cierra en su TP y los tipos 2 y 3 siguen sin TP, saliendo por break even, trailing o cambio del SP1.
+
+## 5.11
+- En el probador sin modo visual no crea el panel, no usa temporizador y no dibuja; calcula con 600 velas. Las pruebas son mucho más rápidas. En el gráfico real funciona igual.
+
+## 5.10
+- **Lote máximo:** evita lotes enormes cuando el precio está pegado al SP1 y el lote por riesgo se dispara.
+- **Horario en hora Colombia:** franja configurable que ajusta solo el cambio de horario de Nueva York; cierra las posiciones al terminar la franja. La meta y el stop diario se cuentan por franja.
+- **Stop de canasta en USD:** al tocarlo, cierra todo y no vuelve a entrar en el mismo tramo.
+- **Historial compactado:** MT5 corta las etiquetas a 63 caracteres y no se veían el balance ni el neto.
+- **Entradas `InpT_*` para el probador:** modo test, distancia, tipos activos, TP, break even, trailing, riesgo, lote máximo, meta y stop diario, stop de canasta y franja horaria.
+
+## 5.00
+- Reconstrucción de la v4.45, cuyo código fuente se perdió, a partir de capturas del panel y de la v1.10.
+- Tramos SP1/SP2 (SuperTrend calculado dentro del EA), modo test en escalera y entradas por vela a favor / en contra.
+- Tres tipos de trade con profit fijo, break even, "asegurar" escalonado, stop que sigue al precio y cierre parcial.
+- Lote por riesgo con stop en el SP1, protecciones (capital, meta y stop diarios, spread, cierre acumulado) y panel completo con cajas de estado, trades e historial.
+- Las reglas marcadas como interpretación de las capturas (por ejemplo "Seguir SL", "Asegurar" y "Proteger capital") pueden diferir de la v4.45 original.
+
+## 1.10
+- Grid básico: BUY inicial y un SELL STOP que sigue al precio a una distancia fija, con cierre de la canasta en USD.
