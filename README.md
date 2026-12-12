@@ -56,3 +56,7 @@ Revisión bienvenida: cualquier idea o error que veas en la lógica, abre un *is
 ## Aviso
 
 Código experimental para investigación. Los resultados anteriores muestran pérdidas en pruebas con datos reales. No es una recomendación de inversión: úsalo solo en cuentas demo.
+
+
+## v6.00 (experimental)
+`v6.00/RABBIT_EA_V6_GOLD.mq5`: estrategia distinta (ruptura de rango M1 + trailing ATR), propuesta por un revisor y corregida para compilar en MQL5. Ver CHANGELOG. Sin backtest todavía.

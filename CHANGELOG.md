@@ -1,5 +1,14 @@
 # Historial de cambios (RABBIT_EA, antes HedgingGrid EA)
 
+## 6.00 (propuesta de un revisor, corregida)
+Reescritura completa propuesta por un revisor externo: ruptura del rango de las últimas 10 velas M1, stop a 2 ATR, trailing a 1.2 ATR y riesgo fijo de $10 por trade. Quita el panel, SP1/SP2, tramos y escalones de la v5.
+Correcciones aplicadas sobre la propuesta original:
+- `iATR` usaba la firma de MQL4 (no compilaba). Ahora se crea el handle en `OnInit` y se lee con `CopyBuffer`.
+- Abría hasta 5 órdenes en ticks consecutivos de la misma ruptura ($50 de riesgo). Ahora hace una entrada por vela M1 y dirección.
+- Si el lote por riesgo quedaba bajo el mínimo del broker, forzaba el mínimo y arriesgaba más de $10. Ahora no opera.
+- El trailing filtra por símbolo y respeta el StopsLevel del broker.
+Pendiente: el filtro de rango (80 puntos = $0.80) casi nunca filtra y `InpMinMomentum` no se usa. No tiene backtest con ticks reales.
+
 ## 5.13 (última)
 - Filtros de tendencia, configurables desde el probador:
   - `InpT_ADX`: ADX(14) en M15 mínimo, con +DI/−DI a favor del SP1.
