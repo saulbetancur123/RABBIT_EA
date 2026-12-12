@@ -60,3 +60,6 @@ Código experimental para investigación. Los resultados anteriores muestran pé
 
 ## v6.00 (experimental)
 `v6.00/RABBIT_EA_V6_GOLD.mq5`: estrategia distinta (ruptura de rango M1 + trailing ATR), propuesta por un revisor y corregida para compilar en MQL5. Ver CHANGELOG. Sin backtest todavía.
+
+## v6.10 (experimental)
+`v6.10/RABBIT_EA_V6_1_GOLD.mq5`: la v6.00 con filtro de momentum, rango mínimo de $3 y break even opcional. Ver CHANGELOG.

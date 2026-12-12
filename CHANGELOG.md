@@ -1,5 +1,19 @@
 # Historial de cambios (RABBIT_EA, antes HedgingGrid EA)
 
+
+## 6.10 (propuesta del revisor, integrada)
+Archivo: `v6.10/RABBIT_EA_V6_1_GOLD.mq5`.
+- `InpMinMomentum` (por defecto 70 = $0.70) ya funciona: la vela M1 actual debe haberse movido esa distancia desde su apertura, en la dirección del trade.
+- Rango mínimo por defecto subido a 300 puntos ($3.00) en las últimas 10 velas M1.
+- Una sola entrada por vela M1 en total.
+- Break even opcional (`InpUseBE`, `InpBEOffset`): al ganar `InpRiskUSD`, el SL pasa a la entrada ±10 puntos.
+Ajustes sobre el bloque propuesto:
+- El momentum usaba `MathAbs`, que aceptaba compras en velas que van cayendo. Ahora el momentum se mide en la dirección del trade.
+- `iTime` se guardaba en un `int`. Ahora se guarda en un `datetime`.
+- El break even se aplica dentro del trailing, para no mandar dos modificaciones por tick, y respeta el StopsLevel.
+Nota: con el stop a 2 ATR y el trailing a 1.2 ATR, cuando la ganancia llega a $10 (2 ATR) el trailing ya dejó el SL unos 0.8 ATR por encima de la entrada. Por eso el break even casi nunca cambia nada.
+Sigue sin backtest con ticks reales.
+
 ## 6.00 (propuesta de un revisor, corregida)
 Reescritura completa propuesta por un revisor externo: ruptura del rango de las últimas 10 velas M1, stop a 2 ATR, trailing a 1.2 ATR y riesgo fijo de $10 por trade. Quita el panel, SP1/SP2, tramos y escalones de la v5.
 Correcciones aplicadas sobre la propuesta original:
@@ -9,7 +23,7 @@ Correcciones aplicadas sobre la propuesta original:
 - El trailing filtra por símbolo y respeta el StopsLevel del broker.
 Pendiente: el filtro de rango (80 puntos = $0.80) casi nunca filtra y `InpMinMomentum` no se usa. No tiene backtest con ticks reales.
 
-## 5.13 (última)
+## 5.13 (última de la línea v5)
 - Filtros de tendencia, configurables desde el probador:
   - `InpT_ADX`: ADX(14) en M15 mínimo, con +DI/−DI a favor del SP1.
   - `InpT_HTF`: precio y EMA 50 de H1 apuntando en la dirección del SP1.
